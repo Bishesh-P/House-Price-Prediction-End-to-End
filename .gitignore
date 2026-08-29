@@ -25,7 +25,5 @@ env/
 *.log
 
 # Optional generated model/data artifacts if created locally
-*.pkl
-*.joblib
 *.h5
 *.model
