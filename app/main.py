@@ -35,4 +35,6 @@ def predict(req: PredictRequest):
 
 
 # serve frontend — mount last, after API routes
-app.mount("/", StaticFiles(directory="../static", html=True), name="static")
+from pathlib import Path
+static_dir = Path(__file__).parent.parent / "static"
+app.mount("/", StaticFiles(directory=str(static_dir), html=True), name="static")
