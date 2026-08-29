@@ -1,0 +1,31 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local environment configuration
+.env
+.env.*
+
+# IDE/editor settings
+.vscode/
+.idea/
+.DS_Store
+
+# Logs and local runtime files
+*.log
+
+# Optional generated model/data artifacts if created locally
+*.pkl
+*.joblib
+*.h5
+*.model
