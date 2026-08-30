@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -8,7 +12,7 @@ app = FastAPI(title="House Price Predictor")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # tighten in prod
+    allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -34,7 +38,5 @@ def predict(req: PredictRequest):
     return {"price_lakhs": price}
 
 
-# serve frontend — mount last, after API routes
-from pathlib import Path
 static_dir = Path(__file__).parent.parent / "static"
 app.mount("/", StaticFiles(directory=str(static_dir), html=True), name="static")
